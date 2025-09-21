@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {useState,useEffect} from 'react'
 const Users=()=>{
     const [users,setUsers]=useState(null);
@@ -17,7 +18,10 @@ const Users=()=>{
             <h1>Users</h1>
             {
                 users && users.map((user)=>{
-                    return <li key={user.id}>{user.username}</li>
+                    return (<div key={user.id}>
+                    <Link href={`/userDetails/${user.id}/`}>{user.id} {user.username}</Link>
+                    </div>
+                    );
                 })
             }
             
